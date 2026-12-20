@@ -1,47 +1,48 @@
-# UniPlan-AI-project
-# UniPlan AI – An AI-Powered Study Planner for University Students
+# UniPlan AI – AI-powered study planner for university students
 
-**1. Problem and Target Users**
+Upload a syllabus or assignment description → Gemini extracts deadlines and tasks → generates a personalised weekly study plan → (after confirmation) adds it to Google Calendar.
 
-University students often struggle to manage multiple assignments, exams, deadlines, and personal schedules. They may forget important deadlines or have difficulties planning their study time. Our target users are university students, especially students who want to organize their academic activities more effectively.
+**Stack:** plain HTML/CSS/JS (ES modules, no build step) · Firebase Auth + Firestore · Google Gemini API · Google Calendar API.
 
-**2. AI Feature and Evaluation**
+## MVP features
+- Registration / login (Firebase Auth, email + password)
+- Upload PDF, DOCX, TXT, MD or images (scans work – Gemini reads them natively)
+- AI deadline & task extraction, with type / priority / hour estimates
+- Editable task list, done checkboxes, progress bar (stretch: progress tracking)
+- AI weekly study plan respecting your free hours per day and due dates (invalid sessions are filtered out by `validatePlan`)
+- Google Calendar export, only after the student confirms the event list
 
-The main AI feature is an intelligent academic assistant. Students can upload course syllabi, assignment descriptions, and study materials. AI will extract important deadlines, identify tasks, and generate a personalized weekly study plan.
+## Setup (≈10 minutes)
+1. **Firebase** – console.firebase.google.com → create project → *Authentication → Email/Password* enable → *Firestore Database* create → paste `firestore.rules` into Rules → *Project settings → Web app* and copy the config.
+2. **Gemini** – create a free key at https://aistudio.google.com/apikey.
+3. **Google Calendar** – Google Cloud Console (same project) → enable *Google Calendar API* → *OAuth consent screen* (External, add your Google account as test user) → *Credentials → OAuth client ID → Web application*, add `http://localhost:8080` to *Authorized JavaScript origins*.
+4. Put all values into `js/firebase-config.js`.
+5. Run locally: `python3 -m http.server 8080` and open http://localhost:8080
+6. Try it with `sample/syllabus.txt`.
 
-We will measure performance using:
-- Deadline extraction accuracy (target: 90%).
-- Task classification accuracy (target: 85%).
-- User satisfaction (target: 80%).
+Deploy: `firebase deploy --only hosting,firestore:rules` (add your hosting domain to the OAuth origins and Firebase authorized domains).
 
-**3. Agentic Tools**
+## Evaluation (targets from the proposal)
+```bash
+node eval/unit.test.mjs                       # offline logic tests
+GEMINI_API_KEY=... node eval/evaluate.mjs     # deadline accuracy (target 90%), classification (85%)
+```
+Add more labelled documents to `eval/dataset.json` (real syllabi, anonymised) for a meaningful result. User satisfaction (target 80%) is measured with a short survey (e.g. 5-point scale, % rating ≥4) after students try the app.
 
-- **Google Gemini API:** AI-powered text analysis and study planning (free tier, subject to usage limits).
-- **Google Calendar API:** Automatically creates calendar events after user confirmation (free).
-- **Firebase:** User authentication and database (free tier).
+## Privacy & security
+- Firestore rules: each user can only access `users/{their uid}`.
+- Files are processed in the browser and sent only to Gemini; the original files are not stored.
+- The Gemini key in the browser is acceptable for a demo; for production move the calls to a Firebase Cloud Function.
 
-**4. MVP and Stretch Goals**
+## Structure
+```
+index.html          UI (auth, tasks, plan, calendar dialog)
+js/app.js           app logic, Firebase auth + Firestore
+js/gemini.js        prompts, JSON schemas, plan validation
+js/files.js         file → text / inline data
+js/calendar.js      Google Calendar OAuth + event creation
+eval/               unit tests + accuracy evaluation
+```
 
-MVP:
-- Student registration and login.
-- Uploading syllabi and assignment files.
-- AI deadline extraction.
-- Personalized weekly study plans.
-- Google Calendar integration.
-
-Stretch Goals:
-- AI chatbot for academic questions.
-- Progress tracking and smart study recommendations.
-
-**5. Data and APIs**
-
-We will use university syllabi, assignment descriptions, and user-provided academic information. The project will use Google Gemini API, Google Calendar API, and Firebase. Personal student information will be protected.
-
-**6. Team Responsibilities**
-
-Member 1 - Zholdasova Ayaulym – Project Manager & AI Developer: Responsible for project planning, Gemini API integration, AI deadline extraction, and study plan generation.
-
-Member 2 - Zhunaitov Almat– Frontend Developer: Responsible for designing and developing the website, registration, login, and student dashboard.
-
-Member 3 - Nurgaiyp Yelzhan – Backend Developer & Tester: Responsible for Firebase database, Google Calendar API integration, testing, and performance evaluation.
-
+## Team
+Zholdasova Ayaulym (PM & AI) · Zhunaitov Almat (Frontend) · Nurgaiyp Yelzhan (Backend & Testing)
