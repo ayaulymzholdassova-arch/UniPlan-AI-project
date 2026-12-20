@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Databases syllabus (sample)",
+    "today": "2026-09-01",
+    "text": "CS301 Databases, Fall 2026.\nAssignment 1: ER modelling due September 20, 2026 (10% of grade).\nQuiz 1 on SQL basics: October 3, 2026.\nMidterm exam: October 22, 2026 (25%).\nProject: build a normalised database for a real business, final submission December 5, 2026 (30%).\nLab 4: indexing, submit by November 10, 2026.\nFinal exam: December 18, 2026 (35%).",
+    "expected": [
+      { "title": "Assignment 1", "dueDate": "2026-09-20", "type": "assignment" },
+      { "title": "Quiz 1", "dueDate": "2026-10-03", "type": "quiz" },
+      { "title": "Midterm exam", "dueDate": "2026-10-22", "type": "exam" },
+      { "title": "Project", "dueDate": "2026-12-05", "type": "project" },
+      { "title": "Lab 4", "dueDate": "2026-11-10", "type": "lab" },
+      { "title": "Final exam", "dueDate": "2026-12-18", "type": "exam" }
+    ]
+  },
+  {
+    "name": "Calculus assignments (sample)",
+    "today": "2026-09-01",
+    "text": "MATH102 Calculus II.\nHomework set 1 is due on 15 Sep 2026.\nHomework set 2 is due on 29 Sep 2026.\nIn-class quiz: 6 Oct 2026.\nMidterm exam will be held on 27 Oct 2026.\nReading: Stewart chapters 7-8 before 12 Oct 2026.\nFinal exam: 20 Dec 2026.",
+    "expected": [
+      { "title": "Homework set 1", "dueDate": "2026-09-15", "type": "assignment" },
+      { "title": "Homework set 2", "dueDate": "2026-09-29", "type": "assignment" },
+      { "title": "Quiz", "dueDate": "2026-10-06", "type": "quiz" },
+      { "title": "Midterm exam", "dueDate": "2026-10-27", "type": "exam" },
+      { "title": "Reading chapters 7-8", "dueDate": "2026-10-12", "type": "reading" },
+      { "title": "Final exam", "dueDate": "2026-12-20", "type": "exam" }
+    ]
+  }
+]

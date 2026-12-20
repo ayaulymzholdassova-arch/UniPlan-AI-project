@@ -1,0 +1,7 @@
+CS301 Databases, Fall 2026
+Assignment 1: ER modelling due September 20, 2026 (10% of grade).
+Quiz 1 on SQL basics: October 3, 2026.
+Midterm exam: October 22, 2026 (25%).
+Lab 4: indexing, submit by November 10, 2026.
+Project: normalised database for a real business, final submission December 5, 2026 (30%).
+Final exam: December 18, 2026 (35%).
